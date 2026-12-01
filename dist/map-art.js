@@ -67,6 +67,15 @@ function tableMesh(p){
     box(x(44),y(43),x(12),y(14),z(45),z(42),'metal')
   ].join('');
 }
+function televisionMesh(p){
+  const{x,y,z,box,panelY}=p;return[
+    box(x(28),y(48),x(44),y(25),z(6),0,'dark'),
+    box(x(46),y(34),x(8),y(8),z(35),z(5),'metal'),
+    box(x(4),y(30),x(92),y(8),z(95),z(34),'dark'),
+    panelY(x(8),y(39),x(84),z(39),z(90),'screen'),
+    box(x(76),y(48),x(18),y(20),z(12),z(6),'dark')
+  ].join('');
+}
 
 function printerMesh(p){
   const{x,y,z,box,panelY}=p;
@@ -147,10 +156,11 @@ function markerMesh(p){
 
 function stairsMesh(p){const{x,y,z,box}=p;return Array.from({length:8},(_,i)=>box(x(5),y(i*10),x(90),y(10),z((i+1)*8),0,'metal')).join('')+box(x(5),y(80),x(90),y(20),z(64),0,'metal');}
 function model3d(kind,width,height,rotation=0,extraClass='furniture-art'){
-  const p=projector(width,height,rotation),meshes={workstation:workstationMesh,table:tableMesh,printer:printerMesh,cabinet:cabinetMesh,sofa:sofaMesh,plant:plantMesh,door:doorMesh,window:windowMesh,marker:markerMesh,stairs:stairsMesh};
+  const p=projector(width,height,rotation),meshes={workstation:workstationMesh,television:televisionMesh,table:tableMesh,printer:printerMesh,cabinet:cabinetMesh,sofa:sofaMesh,plant:plantMesh,door:doorMesh,window:windowMesh,marker:markerMesh,stairs:stairsMesh};
   const mesh=meshes[kind]||markerMesh;
   return`<g class="${extraClass} model-3d model-${kind}" aria-hidden="true">${mesh(p)}</g>`;
 }
 
 export function furnitureArt(kind,width,height,rotation=0){return model3d(kind,width,height,rotation,'furniture-art');}
 export function workstationArt(width,height,rotation=0){return model3d('workstation',width,height,rotation,'workstation-art');}
+export function televisionArt(width,height,rotation=0){return model3d('television',width,height,rotation,'workstation-art');}

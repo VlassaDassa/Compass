@@ -2,8 +2,8 @@ import {snapSeatPosition,validateSeatPosition,snapObjectPosition,validateObject,
 import {resizeLayout,validateLayoutResize} from './map-resize.js';
 
 /** SVG coordinates stay independent of screen size and the current zoom. */
-export function attachCanvasGestures({svg,map,getFloor,getBuilding,toWorld,zoom,applyCamera,saveBuilding,previewBuilding,saveSeat,saveRoom,saveObject,saveResize,previewResize,previewRoom,previewEntity,pick,activate,select,render,report,isActive}){
-  let drag=null,pinch=null;
+export function attachCanvasGestures({svg,map,getFloor,getBuilding,toWorld,zoom,applyCamera,saveBuilding,previewBuilding,saveSeat,saveRoom,saveObject,saveResize,previewResize,previewRoom,previewEntity,pick,activate,select,render,report,isActive,setInteracting}){
+  let drag=null,pinch=null,hoverFrame=0;
   const screenPoint=point=>point.view||point;
   const targetAt=event=>{
     const caption=event.target.closest('[data-map-caption]'),grip=event.target.closest('[data-map-move]');
@@ -38,15 +38,16 @@ export function attachCanvasGestures({svg,map,getFloor,getBuilding,toWorld,zoom,
       preview();
       const [a,b]=[...map.gestures.values()];
       pinch={distance:Math.hypot(a.x-b.x,a.y-b.y),camera:{...map.camera},anchor:screenPoint(toWorld((a.x+b.x)/2,(a.y+b.y)/2))};
-      drag=null;map.moved=true;map.dragging=false;
+      drag=null;map.moved=true;map.dragging=false;setInteracting?.(true);
       return;
     }
     if(map.gestures.size>2)return;
     map.moved=false;
     const point=toWorld(event.clientX,event.clientY);
     const editable=map.editing&&!map.spacePanning&&map.gestures.size===1;
-    const handle=editable?event.target.closest('[data-resize-kind]'):null;
     const hit=targetAt(event);
+    const candidate=editable&&!['seat','object'].includes(hit?.kind)?event.target.closest('[data-resize-kind]'):null;
+    const handle=candidate&&['floor','room'].includes(candidate.dataset.resizeKind)?candidate:null;
     const floor=getFloor(handle?{kind:handle.dataset.resizeKind,id:handle.dataset.resizeId}:hit);
     const seatId=editable&&!handle?(pick?(hit?.kind==='seat'?hit.id:null):event.target.closest('.office-seat')?.dataset.seat):null;
     const objectId=editable&&!handle&&!seatId?(pick?(hit?.kind==='object'?hit.id:null):event.target.closest('[data-object]')?.dataset.object):null;
@@ -68,7 +69,7 @@ export function attachCanvasGestures({svg,map,getFloor,getBuilding,toWorld,zoom,
     }
   });
   svg.addEventListener('pointermove',event=>{
-    if(!map.gestures.has(event.pointerId)){if(pick&&map.editing&&!map.spacePanning){const hit=targetAt(event);svg.style.cursor=hit&&['seat','object','room','floor','building'].includes(hit.kind)?'grab':'';}return;}
+    if(!map.gestures.has(event.pointerId)){if(pick&&map.editing&&!map.spacePanning&&!hoverFrame){hoverFrame=requestAnimationFrame(()=>{hoverFrame=0;if(!isActive())return;const hit=targetAt(event);svg.style.cursor=hit&&['seat','object','room','floor','building'].includes(hit.kind)?'grab':'';});}return;}
     map.gestures.set(event.pointerId,{x:event.clientX,y:event.clientY});
     if(map.gestures.size===2&&pinch){
       const [a,b]=[...map.gestures.values()],distance=Math.hypot(a.x-b.x,a.y-b.y);
@@ -82,7 +83,7 @@ export function attachCanvasGestures({svg,map,getFloor,getBuilding,toWorld,zoom,
     const viewDx=dx*(drag.point.scale||1),viewDy=dy*(drag.point.scale||1);
     if(Math.hypot(dx,dy)>5)map.moved=true;
     if(!map.moved)return;
-    map.dragging=true;
+    map.dragging=true;setInteracting?.(true);
     if(drag.building){
       drag.nextBuilding={id:drag.building.id,x:Math.max(-100000,Math.min(100000,Math.round((drag.building.x+worldDx)/20)*20)),y:Math.max(-100000,Math.min(100000,Math.round((drag.building.y+worldDy)/20)*20))};
       previewBuilding?.(drag.building.id,drag.nextBuilding);report('Перемещение корпуса');
@@ -131,7 +132,7 @@ export function attachCanvasGestures({svg,map,getFloor,getBuilding,toWorld,zoom,
     map.gestures.delete(event.pointerId);
     if(event.target.hasPointerCapture?.(event.pointerId))event.target.releasePointerCapture(event.pointerId);
     if(map.gestures.size<2)pinch=null;
-    drag=null;map.dragging=false;
+    drag=null;map.dragging=false;setInteracting?.(false);
     svg.classList?.remove('map-resize-invalid');
     if(event.type==='pointercancel'){if(isActive())render();return;}
     if(!moved||!finished){if(finished?.target&&!finished.resize)activate?.(finished.target.kind,finished.target.id);return;}

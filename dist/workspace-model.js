@@ -19,12 +19,12 @@ export function createBuilding(office,name,id=crypto.randomUUID(),floorId=crypto
 }
 export function addEmployeeAtSeat(state,floorId,seat,employee){
   const floor=state.office.floors.find(f=>f.id===floorId);if(!floor)throw new Error('Этаж не найден.');
-  const next={...seat};if(employee){const name=String(employee.name||'').trim(),department=String(employee.department||'').trim();if(!name||!department)throw new Error('Укажите имя, фамилию и отдел нового сотрудника.');
+  const next={...seat};if(next.kind==='television'&&(employee||next.personId))throw new Error('К телевизору нельзя назначить сотрудника.');if(employee){const name=String(employee.name||'').trim(),department=String(employee.department||'').trim();if(!name||!department)throw new Error('Укажите имя, фамилию и отдел нового сотрудника.');
     const entry={...employee,id:employee.id||crypto.randomUUID(),name,department,initials:name.split(/\s+/).slice(0,2).map(s=>s[0]).join(''),color:'violet',status:'active',notes:''};
     if(entry.email&&state.people.some(p=>p.email?.toLowerCase()===entry.email.toLowerCase()))throw new Error('Сотрудник с такой почтой уже есть.');
     next.personId=entry.id;
     // Validate before adding either record so a placement error is atomic.
-    if(next.x===undefined)Object.assign(next,nextSeatPosition(floor,floor.rooms.find(r=>r.id===next.roomId),seatSize(next)));
+    if(next.x===undefined)Object.assign(next,nextSeatPosition(floor,floor.rooms.find(r=>r.id===next.roomId),seatSize(next),{kind:next.kind}));
     const temporary=structuredClone(floor);temporary.seats=temporary.seats.filter(s=>s.id!==next.id);temporary.seats.push(next);validateSeatPosition(temporary,next.id,next.x,next.y);state.people.push(entry);
   }
   const index=floor.seats.findIndex(s=>s.id===next.id);if(index<0)floor.seats.push(next);else floor.seats[index]=next;

@@ -1,0 +1,75 @@
+/* A shared graphite and warm-accent finish for every workspace surface. */
+::selection{background:color-mix(in srgb,var(--accent) 38%,var(--paper));color:var(--ink)}
+:is(.category-icon,.category-icon.blue,.category-icon.green,.category-icon.purple,.category-icon.peach,.category-icon.yellow,.category-icon.pink),
+:is(.avatar,.avatar.blue,.avatar.green,.avatar.purple,.avatar.peach,.avatar.yellow,.avatar.pink){background:var(--raised);color:var(--ink);border-color:var(--line)}
+.guide-card .category-icon,.guide-card .category-icon:is(.blue,.green,.purple,.peach,.yellow,.pink){background:var(--accent-bg);color:var(--accent)}
+:is(.badge,.badge.neutral,.badge.amber,.badge.purple){background:var(--raised);color:var(--ink);border-color:var(--line)}
+.notification:after{background:var(--accent);border-color:var(--bg)}
+:is(.top-search,.workspace-search) kbd{background:var(--raised);color:var(--ink);border-color:var(--line)}
+:is(.search-result,.article-row,.custom-select-option,.context-menu-item):is(:hover,:focus-visible){background:var(--accent-bg);color:var(--ink)}
+.search-modal{background:var(--paper);border-color:var(--line)}
+.global-search-field{background:var(--paper);border-color:var(--line);color:var(--ink)}
+.global-search-field>svg,.global-search-field .icon-btn,.search-result>svg{color:var(--accent)}
+.global-search-field input::placeholder{color:var(--muted)}
+.search-result h3{color:var(--ink)}.search-result p{color:var(--muted)}
+.search-result .category-icon:is(.blue,.green,.purple,.peach,.yellow,.pink),.search-result .category-icon{background:var(--raised);color:var(--ink)}
+.search-footer{background:var(--field);color:var(--muted);border-color:var(--line)}
+:is(.search-field,.custom-select-trigger,.field-select){background:var(--field);color:var(--ink);border-color:var(--line)}
+:is(.search-field,.custom-select-trigger)>svg{color:var(--muted)}
+.custom-select-popover,.office-context-menu{background:var(--paper);color:var(--ink);border-color:var(--line)}
+:is(.chip,.tab){color:var(--muted);border-color:var(--line)}
+:is(.chip.active,.tab.active){color:var(--accent);border-color:var(--accent)}
+:is(.effective,.notice,.employee-note,.person-secret,.integration-status,.provider-choice){background:var(--raised);color:var(--ink);border-color:var(--line)}
+:is(.effective,.notice,.employee-note)>svg,.employee-note>.between>span,.person-note-empty,.person-details a,.employee-note .text-link{color:var(--accent)}
+:is(.person-card .job,.person-details,.employee-note-preview,.secret-label,.secret-value){color:var(--muted)!important}
+.prose blockquote{background:var(--raised);border-color:var(--accent);color:var(--ink)}
+.prose :is(h1,h2,h3,h4,strong),.settings-content :is(h2,h3),.resource-card h3,.guide-card h3{color:var(--ink)}
+.prose :is(p,li),.settings-content p,.resource-card p,.guide-card p{color:var(--muted)}
+:is(.provider-choice.active,.step-number,.progress-steps span.active){background:var(--accent-bg);color:var(--accent);border-color:var(--accent)}
+:is(.editor-meta,.editor-toolbar,.editor-foot,.table-actions){background:var(--field);border-color:var(--line);color:var(--muted)}
+.editor-toolbar :is(button,select){color:var(--ink)}.editor-toolbar button:is(:hover,.active){background:var(--accent-bg);color:var(--accent)}
+:is(.editor-title,.editor-summary,.editor-body){color:var(--ink)}
+:is(.person-card,.resource-card,.vault-record,.guide-card,.panel,.glossary-card,.onboard-card,.ai-chat-sidebar,.ai-conversation){background-color:var(--paper);border-color:var(--line)}
+:is(.mobile-nav,.office-map-top,.office-map-bottom){background:var(--paper);border-color:var(--line)}
+.mobile-nav a{color:var(--muted)}.mobile-nav a.active{background:var(--accent-bg);color:var(--accent)}
+.map-workspace .office-viewport.isometric,.map-workspace .office-viewport.isometric:before{background:radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--raised) 70%,var(--field)),var(--field) 75%)}
+.office-viewport.isometric :is(.caption-building,.caption-room,.caption-marker,.caption-seat) .caption-plate{fill:var(--paper);stroke:var(--line)}
+.office-viewport.isometric :is(.caption-building,.caption-room,.caption-marker,.caption-seat) .caption-text{fill:var(--ink)}
+.office-viewport.isometric .caption-icon-bg{fill:var(--raised)}.office-viewport.isometric .caption-icon path{stroke:var(--accent)}.office-viewport.isometric .caption-divider{stroke:var(--line)}
+
+/* The same warm workspace photography gives interior pages room to breathe. */
+.page-title-row{position:relative;isolation:isolate;min-height:145px;padding:24px 28px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--paper);align-items:center}
+.page-title-row:before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,var(--paper) 10%,color-mix(in srgb,var(--paper) 84%,transparent) 48%,color-mix(in srgb,var(--paper) 22%,transparent) 100%),linear-gradient(0deg,var(--paper),transparent 75%),url('/workspace-interior.png') right 56% / auto 340% no-repeat}
+.page-title-row h1{max-width:780px}.page-title-row .page-lead{color:var(--muted)}
+.guide-document{background-image:linear-gradient(90deg,var(--paper) 15%,color-mix(in srgb,var(--paper) 75%,transparent) 65%,color-mix(in srgb,var(--paper) 45%,transparent)),linear-gradient(0deg,var(--paper),transparent 100%),url('/workspace-interior.png');background-position:right top;background-size:100% 230px,100% 230px,auto 230px;background-repeat:no-repeat}
+.ai-chat-heading{background-image:linear-gradient(90deg,var(--paper) 30%,color-mix(in srgb,var(--paper) 55%,transparent)),url('/workspace-interior.png');background-position:right center;background-size:100% 100%,auto 280%;background-repeat:no-repeat}
+.map-workspace-heading{position:relative;isolation:isolate;overflow:hidden}
+.map-workspace-heading:before{content:'';position:absolute;z-index:-1;inset:-25px 0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 15%,transparent 100%),url('/workspace-interior.png') right 50% / auto 450% no-repeat;opacity:.38}
+.guide-card-top{position:relative;min-height:92px;align-items:flex-start}
+.guide-card-top .category-icon,.guide-card-top .icon-btn{position:relative;z-index:2}
+.guide-card-art{position:absolute;right:26px;top:-19px;width:110px;height:110px;pointer-events:none;background-image:url('/topic-art.png');background-size:300% 200%;background-repeat:no-repeat;filter:drop-shadow(0 8px 10px #0005)}
+.guide-card-art.topic-icon--network{background-position:0 0}.guide-card-art.topic-icon--workplace{background-position:50% 0}.guide-card-art.topic-icon--software{background-position:100% 0}.guide-card-art.topic-icon--printing{background-position:0 100%}.guide-card-art.topic-icon--access{background-position:50% 100%}.guide-card-art.topic-icon--rules{background-position:100% 100%}
+@media(max-width:760px){.page-title-row{min-height:120px;padding:19px;border-radius:15px;gap:12px}.page-title-row:before{background-position:center,right center,right center;background-size:100% 100%,100% 100%,auto 210%}.page-title-row h1{font-size:26px}.guide-document{background-size:100% 190px,100% 190px,auto 190px}.guide-card-top{min-height:82px}.guide-card-art{width:98px;height:98px;top:-13px}.ai-chat-heading{background-size:100% 100%,auto 190%}}
+.tab span{background:var(--raised);color:var(--muted)}.tab.active span{background:var(--accent-bg);color:var(--accent)}
+.global-search-field svg{color:var(--accent)}.global-search-field .icon-btn svg{color:var(--muted)}
+.search-result h3{font-size:15px}.search-result p{font-size:14px}.search-footer{font-size:12px}
+.office-search-result{color:var(--ink);border-color:var(--line)}.office-search-result:hover{background:var(--accent-bg)}
+.office-search-results,.office-detail-sheet .modal-header{background:var(--paper);border-color:var(--line)}
+@media(max-width:760px){.search-result h3{font-size:14px}.search-result p{font-size:12px}.search-footer{font-size:11px}}
+.editor-toolbar select,.editor-toolbar select:focus{background:var(--raised);color:var(--ink)}
+:is(input,textarea)::placeholder,.tiptap p.is-editor-empty:first-child:before{color:var(--muted);opacity:.85}
+.editor-status,.editor-foot,.editor-hint,.field-help,.image-caption{color:var(--muted)}
+.editor-header{position:relative;isolation:isolate}
+.editor-header:before{content:'';position:absolute;z-index:-1;inset:-22px 0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 10%,transparent),url('/workspace-interior.png') right center / auto 400% no-repeat;opacity:.28}
+.editor-title::placeholder,.editor-summary::placeholder{color:var(--muted);opacity:.85}
+
+/* The interior image belongs to the page background, not individual panels. */
+body:not(:has(.workspace-intro)) .ambient-background:before{content:'';position:fixed;top:0;right:0;left:auto;bottom:auto;width:min(1500px,100%);height:auto;min-width:0;min-height:0;aspect-ratio:2 / 1;background:url('/workspace-interior.png') center / 100% 100% no-repeat;opacity:.72;animation:none;transform:none;border:0;border-radius:0;box-shadow:none;mask-image:linear-gradient(to right,transparent,#000 35%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 65%,transparent);mask-size:100% 100%;mask-position:center;mask-repeat:no-repeat;mask-composite:intersect;-webkit-mask-image:linear-gradient(to right,transparent,#000 35%,#000 85%,transparent),linear-gradient(to bottom,transparent,#000 12%,#000 65%,transparent);-webkit-mask-size:100% 100%;-webkit-mask-position:center;-webkit-mask-repeat:no-repeat;-webkit-mask-composite:source-in}
+.page-title-row{min-height:0;padding:0 0 23px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;overflow:visible}
+.page-title-row:before,.map-workspace-heading:before,.editor-header:before{content:none}
+.guide-document,.ai-chat-heading{background-image:none}
+@media(max-width:760px){.page-title-row{min-height:0;padding:0 0 20px;border-radius:0}}
+/* A low-contrast wash frames the model while the map itself stays interactive. */
+.map-workspace .office-viewport.isometric,.map-workspace .office-viewport.isometric:before{background:radial-gradient(ellipse at 20% 27%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 40%),radial-gradient(ellipse at 72% 78%,color-mix(in srgb,var(--accent) 6%,transparent),transparent 38%),radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--raised) 70%,var(--field)),var(--field) 75%)}
+/* Warm angled light in the viewport, beneath the interactive 3D scene. */
+.map-workspace .office-viewport.isometric,.map-workspace .office-viewport.isometric:before{background:linear-gradient(130deg,transparent 11%,#f8ae7720 18%,transparent 25%,transparent 30%,#f8ae7710 36%,transparent 43%),radial-gradient(ellipse at 15% 23%,color-mix(in srgb,var(--accent) 18%,transparent),transparent 43%),radial-gradient(ellipse at 72% 78%,color-mix(in srgb,var(--accent) 7%,transparent),transparent 40%),radial-gradient(ellipse at 50% 45%,color-mix(in srgb,var(--raised) 70%,var(--field)),var(--field) 75%)}

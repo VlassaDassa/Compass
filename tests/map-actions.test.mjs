@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createOffice,seatSize,seatDimensions,validateSeatPosition} from '../dist/office-model.js';
 import {copyMapEntity,pasteMapEntity,rotateMapEntity,deleteOfficeFloor} from '../dist/map-actions.js';
-import {resizeLayout,validateLayoutResize} from '../dist/map-resize.js';
 import {wallSegments,wallPath} from '../dist/map-walls.js';
 
 test('workplaces rotate with their footprint, equipment and assignment intact',()=>{
@@ -10,8 +9,7 @@ test('workplaces rotate with their footprint, equipment and assignment intact',(
   rotateMapEntity(f,'seat',s.id);const rotated=f.seats[0];
   assert.equal(rotated.rotation,90);assert.deepEqual(seatSize(rotated),{width:75,height:120});
   assert.equal(rotated.personId,'p');assert.equal(rotated.pc,'DEMO-PC');validateSeatPosition(f,rotated.id,rotated.x,rotated.y);
-  const resized=validateLayoutResize(resizeLayout(f,'seat',s.id,'e',10,0)).floor.seats[0];
-  assert.ok(Math.abs(seatDimensions(resized).width/seatDimensions(resized).height-1.6)<.001);assert.equal(resized.rotation,90);
+  assert.ok(Math.abs(seatDimensions(rotated).width/seatDimensions(rotated).height-1.6)<.001);
 });
 test('four room turns restore all furniture positions and orientations',()=>{
   const f=createOffice([]).floors[0],id=f.rooms[0].id;f.seats[0].x+=25;f.seats[0].y+=50;f.seats[1].rotation=90;const original=structuredClone(f);

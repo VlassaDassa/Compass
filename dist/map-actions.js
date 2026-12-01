@@ -39,7 +39,7 @@ export function pasteMapEntity(floor,clipboard,{roomId,offset=30,createId=()=>cr
   }else if(kind==='seat'){
     item.roomId=roomId||((clipboard.floorId===floor.id&&next.rooms.some(r=>r.id===item.roomId))?item.roomId:next.rooms[0]?.id);
     const parent=next.rooms.find(r=>r.id===item.roomId);if(!parent)throw new Error('Добавьте зону для рабочего места.');
-    item.personId='';item.number=nextSeatNumber(next);Object.assign(item,nextSeatPosition(next,parent,seatSize(item)));next.seats.push(item);validateSeatPosition(next,item.id,item.x,item.y);
+    item.personId='';item.number=nextSeatNumber(next);Object.assign(item,nextSeatPosition(next,parent,seatSize(item),{kind:item.kind}));next.seats.push(item);validateSeatPosition(next,item.id,item.x,item.y);
   }else if(kind==='object'){
     item.roomId=roomId!==undefined?roomId:clipboard.floorId===floor.id?item.roomId:'';
     if(item.roomId&&!next.rooms.some(r=>r.id===item.roomId))item.roomId='';
